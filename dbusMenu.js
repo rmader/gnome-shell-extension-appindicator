@@ -238,10 +238,10 @@ export const DBusClient = GObject.registerClass({
         delete this._interfaceInfo;
     }
 
-    _init(busName, objectPath) {
+    constructor(busName, objectPath) {
         const {interfaceInfo} = AppIndicatorsDBusClient;
 
-        super._init(busName, objectPath, interfaceInfo,
+        super(busName, objectPath, interfaceInfo,
             Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
 
         this._items = new Map();

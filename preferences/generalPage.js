@@ -8,8 +8,8 @@ import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions
 
 export var GeneralPage = GObject.registerClass(
 class AppIndicatorGeneralPage extends Adw.PreferencesPage {
-    _init(settings, settingsKey) {
-        super._init({
+    constructor(settings, settingsKey) {
+        super({
             title: _('General'),
             icon_name: 'general-preferences-symbolic',
             name: 'General Page',

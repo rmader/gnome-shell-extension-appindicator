@@ -76,8 +76,8 @@ export function getAppIndicatorIcons() {
 
 export const BaseStatusIcon = GObject.registerClass(
 class IndicatorBaseStatusIcon extends PanelMenu.Button {
-    _init(menuAlignment, nameText, iconActor, dontCreateMenu) {
-        super._init(menuAlignment, nameText, dontCreateMenu);
+    constructor(menuAlignment, nameText, iconActor, dontCreateMenu) {
+        super(menuAlignment, nameText, dontCreateMenu);
 
         const settings = SettingsManager.getDefaultGSettings();
         Util.connectSmart(settings, 'changed::icon-opacity', this, this._updateOpacity);
@@ -253,8 +253,8 @@ class IndicatorBaseStatusIcon extends PanelMenu.Button {
  */
 export const IndicatorStatusIcon = GObject.registerClass(
 class IndicatorStatusIcon extends BaseStatusIcon {
-    _init(indicator) {
-        super._init(0.5, indicator.accessibleName,
+    constructor(indicator) {
+        super(0.5, indicator.accessibleName,
             new AppIndicator.IconActor(indicator, DEFAULT_ICON_SIZE));
 
         // Disable upstream's click gesture and fall back to vfunc_button_press_event etc.
@@ -474,8 +474,8 @@ class IndicatorStatusIcon extends BaseStatusIcon {
 
 export const IndicatorStatusTrayIcon = GObject.registerClass(
 class IndicatorTrayIcon extends BaseStatusIcon {
-    _init(icon) {
-        super._init(0.5, icon.wm_class, icon, {dontCreateMenu: true});
+    constructor(icon) {
+        super(0.5, icon.wm_class, icon, {dontCreateMenu: true});
         Util.Logger.debug(`Adding legacy tray icon ${this.uniqueId}`);
         this._box.add_style_class_name('appindicator-trayicons-box');
         this.add_style_class_name('appindicator-icon');

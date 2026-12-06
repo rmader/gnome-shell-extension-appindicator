@@ -83,8 +83,8 @@ const IconData = GObject.registerClass({
 
 export var CustomIconPage = GObject.registerClass(
 class AppIndicatorCustomIconPage extends Adw.PreferencesPage {
-    _init(settings, settingsKey) {
-        super._init({
+    constructor(settings, settingsKey) {
+        super({
             title: _('Custom Icons'),
             icon_name: 'custom-icons-symbolic',
             name: 'Custom Icons Page',

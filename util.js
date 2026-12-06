@@ -226,11 +226,11 @@ export const CancellableChild = GObject.registerClass({
     },
 },
 class CancellableChild extends Gio.Cancellable {
-    _init(parent) {
+    constructor(parent) {
         if (parent && !(parent instanceof Gio.Cancellable))
             throw TypeError('Not a valid cancellable');
 
-        super._init({parent});
+        super({parent});
 
         if (parent) {
             if (parent.is_cancelled()) {

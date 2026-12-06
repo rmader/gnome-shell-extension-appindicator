@@ -107,10 +107,10 @@ class AppIndicatorProxy extends DBusProxy {
         delete this._tupleType;
     }
 
-    _init(busName, objectPath) {
+    constructor(busName, objectPath) {
         const {interfaceInfo} = AppIndicatorProxy;
 
-        super._init(busName, objectPath, interfaceInfo,
+        super(busName, objectPath, interfaceInfo,
             Gio.DBusProxyFlags.GET_INVALIDATED_PROPERTIES);
 
         this.set_cached_property('Status',
@@ -935,9 +935,9 @@ export class AppIndicator extends Signals.EventEmitter {
 const StTextureCacheSkippingFileIcon = GObject.registerClass({
     Implements: [Gio.Icon],
 }, class StTextureCacheSkippingFileIconImpl extends Gio.EmblemedIcon {
-    _init(params) {
+    constructor(params) {
         // FIXME: We can't just inherit from Gio.FileIcon for some reason
-        super._init({gicon: new Gio.FileIcon(params)});
+        super({gicon: new Gio.FileIcon(params)});
     }
 
     vfunc_to_tokens() {
@@ -979,8 +979,8 @@ class AppIndicatorsIconActor extends St.Icon {
         return this._userWritablePaths;
     }
 
-    _init(indicator, iconSize) {
-        super._init({
+    constructor(indicator, iconSize) {
+        super({
             reactive: true,
             style_class: 'system-status-icon',
             fallbackIconName: FALLBACK_ICON_NAME,

@@ -20,11 +20,11 @@ export const DBusProxy = GObject.registerClass({
         delete this._tupleType;
     }
 
-    _init(busName, objectPath, interfaceInfo, flags = Gio.DBusProxyFlags.NONE) {
+    constructor(busName, objectPath, interfaceInfo, flags = Gio.DBusProxyFlags.NONE) {
         if (interfaceInfo.signals.length)
             Logger.warn('Avoid exposing signals to gjs!');
 
-        super._init({
+        super({
             gConnection: Gio.DBus.session,
             gInterfaceName: interfaceInfo.name,
             gInterfaceInfo: interfaceInfo,
